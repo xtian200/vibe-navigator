@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目工作流导航"
+  short_description: "核对六阶段项目证据，整理原文副本，展示迭代范围、工程风险与可选方向"
+  default_prompt: "请用 $vibe-navigator 检查当前项目，先给完整进度与证据，再列适合我选择的方向及原因。"

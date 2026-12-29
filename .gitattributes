@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+# Preserve all 14 original files byte-for-byte, including existing line endings.
+skills/vibe-navigator/** -text !eol diff

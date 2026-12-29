@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>课间十分钟 · 离线自测卡</title>
+<style>
+:root{--paper:#fffdf6;--ink:#1b2650;--soft:#515973;--blue:#313e95;--rule:#cccfd6;--red:#9f3127;--space:clamp(18px,4.4vw,42px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#efece3;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(94%,780px);margin:clamp(18px,6vh,78px) auto 24px}
+header,footer,.toolbar,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 2px 14px;font-weight:750;letter-spacing:.08em}
+small,footer,.help{font-size:14px;color:var(--soft);font-weight:400;letter-spacing:normal}
+header span{border-left:14px solid var(--blue);padding-left:10px}
+section{position:relative;background:var(--paper);padding:var(--space);border:1px solid #c9c5ba;border-top:5px solid var(--blue);box-shadow:0 5px 0 -1px var(--paper),0 5px 0 #c9c5ba,0 11px 0 -1px var(--paper),0 11px 0 #c9c5ba}
+h1,h2{font:700 clamp(26px,4.2vw,38px)/1.42 "Songti SC","SimSun",serif;letter-spacing:.02em;margin:0 0 14px}
+p{margin:8px 0}
+label{font-weight:700;display:block}
+textarea{display:block;min-height:174px;width:100%;padding:12px 14px;background:#fff;border:1px solid #83889a;border-radius:4px;font:16px/2 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);tab-size:4;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+button{min-height:46px;padding:10px 19px;font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--blue);border-radius:5px;background:transparent;color:var(--blue)}
+button:hover{background:#e7e9fc}
+.main{background:var(--blue);color:white}
+.main:hover{background:#202a72}
+button:active{box-shadow:inset 0 0 0 2px #9ba9f1}
+:focus-visible{outline:3px solid #a43b16;outline-offset:4px}
+.actions{justify-content:flex-end;margin-top:22px}
+.toolbar{margin-bottom:18px}
+.tag{font-size:14px;color:var(--blue);font-weight:700;letter-spacing:.08em}
+#answer{border-top:1px dashed #8b91ad;padding-top:20px;margin-top:22px}
+#solution{font-size:21px;white-space:pre-wrap}
+#question{white-space:pre-wrap;margin-top:18px}
+#alert{color:var(--red);font-weight:600}
+#alert:empty{margin:0}
+#paper{min-height:190px;padding-bottom:14px}
+#edit{font-size:15px}
+#totals{font-size:18px;margin-bottom:12px}
+footer{margin:30px 2px 0}
+[hidden]{display:none!important}
+@media(max-width:500px){
+  body{font-size:15px}
+  main{width:92%}
+  .actions button{flex:1 0 100%}
+  textarea{min-height:208px}
+  #paper{min-height:136px}
+  header{gap:0}
+  .toolbar{gap:6px}
+  #edit{padding:8px 12px}
+}
+</style>
+<main>
+  <header><span>课间十分钟</span><small>离线自测卡</small></header>
+  <section id="entry" aria-labelledby="title">
+    <h1 id="title">课前练一轮错题</h1>
+    <p>先用下面的三道题试一次，或换成自己的题目。先回想，再看答案。</p>
+    <label for="pairs">题目与答案</label>
+    <p class="help" id="hint">每行一题。从表格复制两列，或用全角竖线「｜」分隔。空行自动跳过。</p>
+    <textarea id="pairs" aria-describedby="hint alert" autocomplete="off" spellcheck="false">水在什么条件下约 100 ℃ 沸腾？｜标准大气压下。
+什么量描述速度随时间的变化？｜加速度。
+用电器并联时，哪一个量相同？｜各支路两端的电压。</textarea>
+    <p role="alert" id="alert"></p>
+    <div class="actions"><button class="main" id="go">开始自测</button></div>
+  </section>
+  <section id="study" hidden aria-labelledby="question">
+    <div class="toolbar"><span class="tag" id="count"></span><button id="edit">返回编辑</button></div>
+    <div id="paper">
+      <h1 id="question"></h1>
+      <div id="answer" hidden><span class="tag">参考答案</span><p id="solution"></p></div>
+    </div>
+    <div class="actions">
+      <button id="show" class="main">查看答案</button>
+      <button id="again" hidden>还要再练</button>
+      <button id="done" hidden class="main">已经掌握</button>
+    </div>
+  </section>
+  <section id="end" hidden aria-labelledby="summary">
+    <h1 id="summary">这轮练完了</h1>
+    <p id="totals"></p>
+    <div class="actions"><button id="back">返回原题</button><button class="main" id="repeat"></button></div>
+  </section>
+  <footer>本页不联网，不保存答题记录。刷新会回到样题，请另存自己的题目。</footer>
+  <div style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" id="message" role="status"></div>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let deck=[], wrong=[], current=0;
+function panel(id) {
+  for(const n of ['entry','study','end'])el(n).hidden=n!==id;
+}
+function announce(message,button) {
+  el('message').textContent=message;
+  el(button).focus();
+}
+function edit() {
+  panel('entry');
+  announce('已恢复编辑区。再次开始时从第一题练习。','pairs');
+}
+function present() {
+  if(current===deck.length) {
+    panel('end');
+    el('totals').textContent='本轮 '+deck.length+' 题，已掌握 '+(deck.length-wrong.length)+' 题，待练 '+wrong.length+' 题。';
+    el('repeat').textContent=wrong.length?'只练错题':'再练一轮';
+    announce(el('totals').textContent,'repeat');
+    return;
+  }
+  panel('study');
+  el('count').textContent='第 '+(current+1)+' / '+deck.length+' 题';
+  el('question').textContent=deck[current][0];
+  el('answer').hidden=el('again').hidden=el('done').hidden=true;
+  el('solution').textContent='';
+  el('show').hidden=false;
+  announce(el('count').textContent+'。'+deck[current][0],'show');
+}
+function begin(next) {
+  deck=[...next];current=0;wrong=[];present();
+}
+function error(message) {
+  el('pairs').setAttribute('aria-invalid','true');
+  el('alert').textContent=message+' 原文已保留，请修改后重新开始。';
+  el('pairs').focus();
+}
+el('go').onclick=()=>{
+  const next=[];
+  for(const [i,line] of el('pairs').value.split('\n').entries()) {
+    if(!line.trim())continue;
+    const a=line.split(line.includes('\t')?'\t':'｜').map(s=>s.trim());
+    if(a.length!==2||!a[0]||!a[1])return error('第 '+(i+1)+' 行需要两列非空文字。');
+    next.push(a);
+  }
+  if(!next.length)return error('请至少填写一道题和答案。');
+  el('alert').textContent='';
+  el('pairs').removeAttribute('aria-invalid');
+  begin(next);
+};
+el('show').onclick=()=>{
+  el('solution').textContent=deck[current][1];
+  el('answer').hidden=el('again').hidden=el('done').hidden=false;
+  el('show').hidden=true;
+  announce('参考答案。'+deck[current][1],'again');
+};
+function rate(retry) {
+  if(el('answer').hidden||el('study').hidden)return;
+  if(retry)wrong.push(deck[current]);
+  current++;
+  present();
+}
+el('again').onclick=()=>rate(true);
+el('done').onclick=()=>rate(false);
+el('edit').onclick=el('back').onclick=edit;
+el('repeat').onclick=()=>begin(wrong.length?wrong:deck);
+window.addEventListener('pageshow',e=>{
+  if(!e.persisted)el('pairs').value=el('pairs').defaultValue;
+});
+</script>
+</html>

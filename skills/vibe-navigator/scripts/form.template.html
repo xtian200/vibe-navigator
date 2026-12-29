@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src __SUBMIT_ORIGIN__; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>00 · 项目画像</title>
+<style>
+:root{--ink:#1a302d;--sub:#51645f;--line:#dce4de;--paper:#fff;--teal:#116451;--tint:#eaf5ef;--gold:#804d13;--tan:#fff3df;--err:#922c28;--light:#f6f8f5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f5f0;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,blockquote{margin:0}h1,h2,h3{line-height:1.4}h1{font-size:clamp(24px,3vw,30px);letter-spacing:-.025em}
+h2{font-size:21px}h3,.question{font-size:15px;font-weight:650}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,label.pick,select,input[type=checkbox],input[type=radio]{cursor:pointer}
+button,a.action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px 14px;background:var(--paper);border:1px solid #b3c3bb;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;color:var(--teal)}
+button:hover,a.action:hover{background:var(--tint)}button:disabled{cursor:default;background:var(--light);color:var(--sub);border-color:var(--line)}
+button.main{background:var(--teal);color:#fff;border-color:var(--teal)}button.main:hover{background:#094e3e}
+button.plain{background:transparent;border-color:transparent;font-weight:500;color:var(--sub);padding-inline:7px}button.plain:hover{color:var(--teal);text-decoration:underline}
+button[aria-pressed=true]{background:var(--tint);border-color:var(--teal)}button.later[aria-pressed=true]{background:var(--tan);border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:3px solid #096db1;outline-offset:3px}
+:is(input[type=text],textarea,select){padding:10px 12px;border:1px solid #8da39b;border-radius:8px;background:white;width:100%;display:block;margin:9px 0;resize:vertical;min-width:0}
+input::placeholder,textarea::placeholder{color:#667771}
+.wrap{max-width:990px;margin:0 auto;padding:0 28px 60px}
+.flex,.ops,.picklist,.heading,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between,.heading{justify-content:space-between}
+.top{padding:22px 0;border-bottom:1px solid #ccd7d0}
+.brand{font-weight:650}.mark{display:inline-grid;place-items:center;background:var(--teal);color:white;border-radius:7px;min-width:31px;min-height:31px;font:600 14px/1.3 Consolas,monospace}
+.muted,.caption,small{color:var(--sub);font-size:13px;font-weight:400}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 0 23px}
+.mast small{display:block;margin-top:6px}.mast a{font-size:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:15px;margin-bottom:20px;padding:0 26px}
+.heading{padding:22px 0 17px;border-bottom:1px solid var(--line)}
+.heading .caption{margin-top:5px}
+.n{font:600 13px/1.3 Consolas,monospace;letter-spacing:.07em;color:var(--teal);margin-right:10px;vertical-align:3px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:center;border-bottom:1px solid var(--line);padding:17px 0;min-width:0}
+.row:last-child{border:0}
+.row .a{white-space:pre-wrap;margin-top:4px;font-size:16px}
+.row .from,.row .wide,.row .warn{grid-column:1/-1}
+.ops{gap:5px}
+.from{font-size:13px}.from summary{color:var(--teal);display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:fit-content;max-width:100%;min-height:27px;list-style:none}
+.from summary::-webkit-details-marker{display:none}
+.from summary:before{content:'›';font:600 19px/1 Arial;display:inline-block;transition:transform .15s}
+.from[open] summary:before{transform:rotate(90deg)}
+.from summary:hover{text-decoration:underline}
+.line{font:600 12px/1.55 Consolas,monospace;letter-spacing:.03em;color:var(--teal);background:var(--tint);border-radius:4px;padding:2px 7px}
+.ref{margin:8px 0;padding:10px 15px;border-left:3px solid var(--teal);background:var(--light);font-size:14px}
+.ref blockquote{white-space:pre-wrap;margin-top:5px}
+.sourceLabel{font-size:12px;color:var(--sub)}
+.flag{font-size:12px;font-weight:500;color:var(--gold);margin-left:9px;white-space:nowrap}
+.ok{color:var(--teal)}
+.inputRow{padding:18px 0;border-bottom:1px solid var(--line)}
+.inputRow:last-child{border-bottom:0}
+.picklist{margin-top:10px;gap:8px}
+.pick{display:inline-flex;align-items:center;gap:8px;border:1px solid #a3b7af;border-radius:8px;padding:8px 13px;min-height:43px}
+.pick:has(input:checked){border-color:var(--teal);background:var(--tint);color:var(--teal)}
+input[type=checkbox],input[type=radio]{accent-color:var(--teal);margin:0;height:17px;width:17px}
+.edit{border-top:1px dashed var(--line);padding-top:14px;margin:8px 0}
+.edit .ops{margin-top:12px}
+.warn,.empty,.error,.notice{padding:10px 14px;background:var(--tan);color:var(--gold);margin:9px 0;font-size:14px;border-radius:7px}
+.empty,.notice{background:var(--light);color:var(--sub)}.empty{margin:15px 0}.error{color:var(--err);background:#fff1ed}
+.bottom{padding:22px 26px}.bottom h2{font-size:17px}
+.bottom .caption{margin:6px 0 12px}.bottom .flex{margin-top:10px}
+.foot{font-size:13px;color:var(--sub);text-align:center}
+#recap{white-space:pre-wrap;background:var(--light);border-left:3px solid var(--teal);padding:16px;margin-top:15px;font-size:14px;line-height:1.75}
+.meter{font-size:14px;font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
+.callout{padding:14px 0 0}.weak{color:var(--gold)}
+#state{background:var(--tan);color:var(--gold);padding:4px 12px;font-weight:600;border-radius:16px}
+#state.done,#submitInfo.done{background:var(--tint);color:var(--teal)}
+#submitInfo{white-space:pre-line}#submit{min-width:120px}
+#submit:disabled{color:var(--sub);background:var(--light);border-color:var(--line)}
+@media(max-width:720px){
+.wrap{padding:0 13px 32px}.top{padding:12px 0}.mast{padding:19px 3px;gap:12px}.box{border-radius:12px;padding-inline:16px}
+.heading{padding:16px 0;gap:12px}.row{grid-template-columns:minmax(0,1fr);padding:16px 0;gap:7px}.row .ops{grid-row:3}.row .from{grid-row:2}.row .edit .ops{grid-row:auto}
+.heading h2{font-size:19px}.picklist{gap:8px}.pick{font-size:14px;padding:7px 10px}.row .a{font-size:15px}
+textarea,input[type=text],select{font-size:16px}.ops{gap:6px}button,a.action{padding:8px 11px}
+.bottom .flex button{flex:auto}.brand{gap:6px}.brand .caption{display:none}.top button{font-size:13px}.sourceLabel{display:block}
+}
+@media(pointer:coarse),(max-width:720px){button,.from summary,.pick,a.action{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="flex between top">
+    <div class="brand"><span class="mark">00</span>项目画像 <span class="caption">/ 本地问卷</span></div>
+    <span id="state" class="caption" hidden>待提交 · Agent 不可读</span>
+    <button type="button" id="load" hidden>导入上次答卷</button>
+    <input type="file" id="file" accept=".json,application/json" aria-label="选择同一项目的答卷" hidden>
+  </div>
+  <div id="loadResult" role="status" hidden></div>
+  <div class="mast">
+    <div><h1 id="title">项目画像</h1><small id="stamp"></small></div>
+    <a class="action" href="#fill" id="jump">直接补充 ↓</a>
+  </div>
+</header>
+<main>
+  <noscript>请使用支持 JavaScript 的浏览器打开这份离线问卷。</noscript>
+  <section class="box" id="check" aria-labelledby="first">
+    <div class="heading">
+      <div><h2 id="first"><span class="n">01</span>核对预填答案</h2>
+      <p class="caption">展开来源可看原文。暂缓的条目不会被批量确认。</p></div>
+      <div class="flex"><span id="count" class="meter" aria-live="polite"></span><button class="main" id="all">确认剩余项</button></div>
+    </div>
+    <div id="found"></div>
+  </section>
+  <section class="box" id="fill" tabindex="-1" aria-labelledby="second">
+    <div class="heading"><div><h2 id="second"><span class="n">02</span>补充剩余信息</h2>
+    <p class="caption">只填你能确定的内容。未答的事实保留为未知。</p></div><span id="remaining" class="meter" aria-live="polite"></span></div>
+    <div id="unknown"></div>
+  </section>
+  <section class="box bottom" aria-labelledby="finish">
+    <h2 id="finish">本次画像</h2>
+    <p id="triggers" class="caption"></p>
+    <p class="caption" id="handoff">点击提交后，已确认和已填写的回答会保存到本项目的「工作流 / 答卷」。暂缓、未确认和空白项不作为你的回答。</p>
+    <div class="flex">
+      <button id="submit" class="main" hidden>提交问卷</button>
+      <button class="plain" id="peek" aria-expanded="false" aria-controls="recap">预览画像</button>
+      <button id="save" hidden>下载答卷 JSON</button>
+      <button id="md" hidden>下载画像 Markdown</button>
+    </div>
+    <div id="submitInfo" role="status" tabindex="-1" hidden></div>
+    <div id="saveInfo" role="status"></div>
+    <div id="recap" hidden></div>
+  </section>
+</main>
+<footer class="foot"><span id="storage" role="status">草稿只保存在当前浏览器。提交前，Agent 无法从本项目读取草稿。</span>
+ <button id="retry" hidden>重试保存</button></footer>
+</div>
+<script type="application/json" id="data">__INTAKE_DATA__</script>
+<script>
+'use strict';
+const model=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el};
+const fmt=v=>Array.isArray(v)?v.join('、'):String(v??'');
+const baseKey='intake.1.'+model.projectId+'.'+model.generationId;
+const isResearch=item=>['researchQuestion','benchmark'].includes(item.id);
+const list=model.items, keyMap=new Map(list.map(item=>[item.id,item]));
+const views=new Map(), edits=new Map();
+let inputs=new Map(), historyIn=new Map(), batch=[];
+const valid=(q,v)=>q.type==='multi'?Array.isArray(v)&&v.length>0&&v.every(x=>q.options.includes(x)):
+ q.type==='bool'?['是','否'].includes(v):q.type==='select'?q.options.includes(v):
+ typeof v==='string'&&v.length<=4000&&v.trim()!==''&&!/^(?:待定|未知|暂不确定|待填|待填写|待补充|暂无|TODO|TBD|N[ /]?A|[\s.。…—_?？-]+)$/i.test(v.trim());
+const prior=q=>historyIn.get(q.id);
+const conflict=q=>!!prior(q)&&q.answer!==null&&fmt(prior(q).value)!==fmt(q.answer);
+const changed=q=>!!prior(q)&&(prior(q).fingerprint!==q.fingerprint||q.status==='review'||conflict(q));
+const sourced=q=>!changed(q)&&(q.status==='found'||historyIn.has(q.id));
+const before=q=>prior(q)?.value??q.answer;
+const val=q=>q?(inputs.get(q.id)?.value??(sourced(q)?before(q):null)):null;
+const mode=q=>inputs.get(q.id)?.mode||'pending';
+const resolved=q=>!edits.has(q.id)&&['ok','manual'].includes(mode(q))&&valid(q,val(q));
+const accepted=q=>q&&(sourced(q)?resolved(q):valid(q,val(q)));
+const active=q=>!isResearch(q)||(accepted(keyMap.get('purpose'))&&val(keyMap.get('purpose')).includes('研究或复现'));
+const current=()=>list.filter(active);
+function stateLabel(q){
+ if(edits.has(q.id))return '修改中';
+ if(!sourced(q))return valid(q,val(q))?'本次填写':q.status==='review'||changed(q)?'待核实':'未填写';
+ return ({pending:'待确认',ok:'已确认',manual:'已修正',later:'已暂缓'})[mode(q)];
+}
+function action(label,fn,cls,context){
+ const b=node('button',label,cls);b.type='button';b.addEventListener('click',fn);
+ if(context)b.setAttribute('aria-label',label+'，'+context);
+ return b;
+}
+function notice(el,txt,bad=false){el.className=bad?'error':'notice';el.textContent=txt;el.hidden=false}
+function saveDraft(){
+ try{
+  localStorage.setItem(baseKey,JSON.stringify({rows:[...inputs],prior:[...historyIn],edit:[...edits],bindings:list.map(q=>q.fingerprint)}));
+  $('storage').textContent='草稿已保存在当前浏览器，尚未提交。';$('retry').hidden=true;
+ }catch{
+  $('storage').textContent='浏览器未能保存草稿。当前答案仍在本页，请保持页面打开并重试保存。';$('retry').hidden=false;
+ }
+}
+function restore(){
+ try{
+  const cache=localStorage.getItem(baseKey);if(!cache)return;
+  const doc=JSON.parse(cache);
+  if(JSON.stringify(doc.bindings)!==JSON.stringify(list.map(q=>q.fingerprint)))throw Error();
+  const m=new Map(doc.rows),p=new Map(doc.prior),e=new Map(doc.edit);
+  if([...m].some(([k,v])=>!keyMap.has(k)||!['ok','manual','input','later'].includes(v?.mode))||
+      [...p].some(([k,v])=>!keyMap.has(k)||!valid(keyMap.get(k),v?.value))||
+      [...e].some(([k])=>!keyMap.has(k)))throw Error();
+  inputs=m;historyIn=p;for(const pair of e)edits.set(...pair);
+  $('storage').textContent='已恢复当前浏览器中的草稿，尚未提交。';
+ }catch{notice($('loadResult'),'无法恢复本页草稿。请检查浏览器的本地存储设置，或重新填写。',true)}
+}
+function references(q){
+ const d=node('details',null,'from'),s=node('summary');d.append(s);
+ if(prior(q)){
+  s.append(node('span','上次答卷','line'),node('span',prior(q).date));
+  const p=node('div',null,'ref');p.append(node('div',prior(q).file,'sourceLabel'),node('blockquote',fmt(prior(q).value)));d.append(p);
+ }
+ const first=q.sources[0];
+ if(first){
+  if(prior(q))s.append(node('span','·'));
+  s.append(node('span','原文 L'+first.start+(first.end>first.start?'–'+first.end:''),'line'));
+  const name=first.title||first.path.split('/').pop();
+  s.append(node('span',name+(q.sources.length>1?' 等 '+q.sources.length+' 处':'')));
+ }
+ for(const src of q.sources){
+  const p=node('div',null,'ref');
+  p.append(node('div',src.path+' · 第 '+src.start+(src.start===src.end?'':'–'+src.end)+' 行','sourceLabel'),node('blockquote',src.quote));d.append(p);
+ }
+ return d;
+}
+function editor(q,value,cb,edit=false){
+ const c=node('div',null,'wide'),id='answer-'+q.id;
+ const text=(edit?'修正回答 · ':'')+q.label;
+ if(q.type==='text'){
+  const label=node('label',text,'question');label.htmlFor=id;
+  const input=node('textarea');input.id=id;input.rows=2;input.maxLength=4000;input.value=value||'';
+  const examples={device:'例如，主要用 Windows 电脑和安卓手机',researchQuestion:'例如，同一组错题，隔天复习能否提高一周后的正确率？',benchmark:'例如，对比两组题一周后的正确率和用时',notes:'选填，未填表示无额外说明'};
+  input.placeholder=examples[q.id]||'可以暂时留空';
+  input.addEventListener('input',()=>cb(input.value));c.append(label,input);
+ }else{
+  const title=node('div',text+(q.type==='multi'?'（可多选）':''),'question');title.id=id+'-title';
+  const options=q.type==='bool'?['是','否']:q.options;
+  const picks=node('div',null,'picklist');picks.setAttribute('role','group');picks.setAttribute('aria-labelledby',title.id);
+  for(const v of options){
+   const l=node('label',null,'pick'),i=node('input');i.type=q.type==='multi'?'checkbox':'radio';i.name=id;i.value=v;
+   i.checked=q.type==='multi'?(value||[]).includes(v):v===value;
+   i.addEventListener('change',()=>cb(q.type==='multi'?[...picks.querySelectorAll(':checked')].map(x=>x.value):v));
+   l.append(i,node('span',v));picks.append(l);
+  }
+  if(q.type!=='multi'&&!edit)picks.append(action('留空',()=>{picks.querySelectorAll('input').forEach(i=>i.checked=false);cb(null)},'plain',q.label));
+  c.append(title,picks);
+ }
+ return c;
+}
+function setRow(q,v,focus){
+ if(v)inputs.set(q.id,v);else inputs.delete(q.id);
+ batch=batch.filter(k=>k!==q.id);
+ replace(q,focus);update();
+}
+function upper(q){
+ const row=node('div',null,'row'),heading=node('h3',q.label);
+ heading.append(node('span',stateLabel(q),'flag'+(resolved(q)?' ok':'')));
+ const desc=node('div');desc.append(heading,node('p',fmt(val(q)),'a'));
+ const ops=node('div',null,'ops');
+ const ok=action(mode(q)==='manual'?'恢复预填':resolved(q)?'撤销确认':'确认',()=>{
+  setRow(q,resolved(q)?null:{mode:'ok',value:val(q)},'ok')
+ },'approve',q.label);ok.setAttribute('aria-pressed',String(resolved(q)));
+ const edit=action('修改',()=>{edits.set(q.id,val(q));replace(q,'edit');update()},'plain edit-btn',q.label);
+ const later=action(mode(q)==='later'?'取消暂缓':'暂缓',()=>setRow(q,mode(q)==='later'?null:{mode:'later',value:val(q)},'.later'),'plain later',q.label);
+ later.setAttribute('aria-pressed',String(mode(q)==='later'));
+ if(mode(q)==='manual')later.hidden=true;
+ ops.append(ok,edit,later);
+ row.append(desc,ops,references(q));
+ if(mode(q)==='manual')desc.append(node('span','原预填 · '+fmt(before(q)),'caption'));
+ if(edits.has(q.id)){
+  ops.hidden=true;
+  const e=node('div',null,'edit wide'),warning=node('div',null,'error');warning.hidden=true;warning.setAttribute('role','alert');
+  const form=editor(q,edits.get(q.id),v=>{edits.set(q.id,v);warning.hidden=true;saveDraft()},true);
+  const bar=node('div',null,'ops');
+  const save=action('确认修正',()=>{
+   const value=edits.get(q.id);
+   if(!valid(q,value)){notice(warning,'请填写有效答案，或取消修改保留原值。',true);form.querySelector('input,textarea').focus();return}
+   edits.delete(q.id);setRow(q,{mode:fmt(value)===fmt(before(q))?'ok':'manual',value},'ok')
+  },'main',q.label);
+  const cancel=()=>{edits.delete(q.id);replace(q,'button.edit-btn');update()};
+  bar.append(save,action('取消修改',cancel,'plain',q.label));
+  if(mode(q)==='manual')bar.append(action('恢复预填',()=>{edits.delete(q.id);setRow(q,null,'ok')},'plain',q.label));
+  e.append(form,warning,bar);e.addEventListener('keydown',ev=>{if(ev.key==='Escape')cancel()});row.append(e);
+ }
+ return row;
+}
+function lower(q){
+ const row=node('div',null,'inputRow');
+ if(conflict(q))row.append(node('p','上次回答为“'+fmt(prior(q).value)+'”，当前文档支持“'+fmt(q.answer)+'”。请核对后填写。','warn'));
+ else if(q.note||changed(q))row.append(node('p',q.note||'上次引用的材料或题目已变化。请对照当前材料重新填写。','warn'));
+ if(q.sources.length||prior(q))row.append(references(q));
+ const hint=node('div','请替换占位文字，未补充前按未填处理。','caption weak');
+ const sync=v=>hint.hidden=!fmt(v).trim()||valid(q,v);
+ const control=editor(q,val(q),v=>{if(fmt(v).trim())inputs.set(q.id,{mode:'input',value:v});else inputs.delete(q.id);sync(v);update()});
+ sync(val(q));row.append(control,hint);
+ return row;
+}
+function replace(q,focus){
+ const old=views.get(q.id),next=sourced(q)?upper(q):lower(q);
+ next.dataset.id=q.id;
+ const open=old.querySelector('details[open]');if(open&&next.querySelector('details'))next.querySelector('details').open=true;
+ old.replaceWith(next);views.set(q.id,next);
+ if(focus)next.querySelector(({ok:'.approve',edit:'.edit :is(textarea,input)'})[focus]||focus)?.focus();
+}
+function build(){
+ views.clear();
+ for(const [name,has] of [['found',true],['unknown',false]]){
+  const host=$(name);host.replaceChildren();
+  for(const q of list.filter(q=>sourced(q)===has)){
+   const row=has?upper(q):lower(q);row.dataset.id=q.id;
+   views.set(q.id,row);host.append(row);
+  }
+  const empty=node('p',has?'没有可核实的预填答案，可在下方填写。':'当前没有需要补充的题目。','empty');host.append(empty);
+ }
+ update(false);
+}
+function candidates(){
+ return current().filter(q=>sourced(q)&&mode(q)==='pending'&&!edits.has(q.id));
+}
+function update(persist=true){
+ for(const q of list)views.get(q.id).hidden=!active(q);
+ const a=current().filter(sourced),b=current().filter(q=>!sourced(q));
+ $('found').querySelector('.empty').hidden=!!a.length;$('unknown').querySelector('.empty').hidden=!!b.length;
+ $('count').textContent='已确认 '+a.filter(resolved).length+' / '+a.length;
+ $('remaining').textContent='已补充 '+b.filter(q=>valid(q,val(q))).length+' / '+b.length;
+ $('jump').textContent=b.length?'补充信息 · '+b.length+' 项 ↓':'查看画像 ↓';$('jump').href=b.length?'#fill':'#finish';
+ const can=candidates().length;
+ $('all').hidden=!a.length;$('all').disabled=!can&&!batch.length;
+ $('all').textContent=batch.length?'撤销批量确认':can?'确认剩余 '+can+' 项':'无可批量确认项';
+ const checks=[];
+ if(active({id:'researchQuestion'}))checks.push('研究对照与复现');
+ if(val(keyMap.get('purpose'))?.includes('交付给他人'))checks.push('交付环境');
+ for (const [key,name] of [['retain','数据保存'],['old','迁移与恢复'],['personal','个人资料保护'],['offline','离线使用']]){
+  const q=keyMap.get(key);
+  if(q&&(val(q)==='是'||q.answer==='是'))checks.push(name);
+ }
+ $('triggers').textContent=checks.length?'据当前证据和回答，后续可检查'+checks.join('、')+'。这些项目仍需实际验证。':'本次未发现额外的专项检查依据。';
+ if(!$('recap').hidden)$('recap').textContent=markdown();
+ if(persist){$('saveInfo').hidden=true;$('submitInfo').hidden=true;saveDraft()}
+}
+function markdown(){
+ const lines=['# 00 项目画像','',model.project+' · '+model.version,'','问卷生成时间 '+model.generatedAt,''];
+ for(const q of current()){
+  const state=stateLabel(q),answer=accepted(q)?fmt(val(q)):(q.id==='notes'?'无额外说明':'未知');
+  lines.push('## '+q.label,'','状态 · '+state,'','    '+answer.split(/\r?\n/).join('\n    '),'');
+  if(prior(q))lines.push('上次回答来源 · '+prior(q).file+' · '+prior(q).date,'');
+  for(const s of q.sources)lines.push('项目来源 · '+s.path+' L'+s.start+'–'+s.end,'');
+  if(conflict(q))lines.push('上次答卷与项目文档有差异，未自动选用。','');
+  else if(q.note||changed(q))lines.push(q.note||'历史依据有变化，旧结论未自动沿用。','');
+ }
+ return lines.join('\n');
+}
+$('all').onclick=()=>{
+ const undo=batch.length>0;
+ const group=undo?batch.map(k=>keyMap.get(k)):candidates();
+ for(const q of group){
+  if(undo)inputs.delete(q.id);else inputs.set(q.id,{mode:'ok',value:before(q)});
+  replace(q);
+ }
+ batch=undo?[]:group.map(q=>q.id);update();
+};
+$('retry').onclick=saveDraft;
+$('peek').onclick=()=>{
+ $('recap').hidden=!$('recap').hidden;
+ $('peek').textContent=$('recap').hidden?'预览画像':'收起预览';$('peek').setAttribute('aria-expanded',String(!$('recap').hidden));
+ if(!$('recap').hidden)$('recap').textContent=markdown();
+};
+function collect(info,actionName){
+ const editing=current().find(q=>edits.has(q.id));
+ if(editing){notice(info,'有一项正在修改，请先确认修正或取消修改。草稿已保留。',true);views.get(editing.id).querySelector('.edit :is(input,textarea)').focus();return}
+ const invalid=current().find(q=>!sourced(q)&&fmt(val(q)).trim()&&!valid(q,val(q)));
+ if(invalid){notice(info,'请修改占位内容或留空后再'+actionName+'。',true);views.get(invalid.id).querySelector('textarea,input').focus();return}
+ const answers=current().filter(accepted).map(q=>({id:q.id,fingerprint:q.fingerprint,value:val(q),status:stateLabel(q)}));
+ if(!answers.length){notice(info,'尚无已确认或已填写的回答。请确认一项或补充内容后再'+actionName+'。',true);return}
+ return answers;
+}
+function download(asJson){
+ const answers=collect($('saveInfo'),'下载');if(!answers)return;
+ const exportedAt=new Date().toISOString();
+ const data=asJson?JSON.stringify({schema:1,projectId:model.projectId,version:model.version,exportedAt,answers},null,2):markdown();
+ const url=URL.createObjectURL(new Blob([data],{type:asJson?'application/json':'text/markdown;charset=utf-8'}));
+ const a=node('a');a.href=url;a.download=(asJson?'00-项目画像答卷-':'00-项目画像-')+exportedAt.replace(/[^0-9]/g,'')+(asJson?'.json':'.md');
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ notice($('saveInfo'),asJson?'已请求下载 '+answers.length+' 项回答，未确认和暂缓项未写入答卷。':'已请求下载画像，未确认项保留状态标记。');
+}
+$('save').onclick=()=>download(true);$('md').onclick=()=>download(false);
+$('load').onclick=()=>$('file').click();
+function carry(d,fileName){
+  if(d.schema!==1||d.projectId!==model.projectId||d.version!==model.version||!Array.isArray(d.answers)||!d.answers.length||typeof d.exportedAt!=='string'||!Number.isFinite(Date.parse(d.exportedAt)))throw Error();
+  const ready=new Map(),seen=new Set();
+  for(const a of d.answers){
+   const q=keyMap.get(a.id);
+   if(!q||seen.has(q.id)||!valid(q,a.value)||typeof a.fingerprint!=='string'||!['已修正','已确认','本次填写'].includes(a.status))throw Error();
+   seen.add(q.id);
+   if(!inputs.has(q.id)&&!edits.has(q.id)&&!historyIn.has(q.id))ready.set(q.id,{value:a.value,fingerprint:a.fingerprint,date:new Date(d.exportedAt).toLocaleDateString('zh-CN'),file:fileName});
+  }
+  for(const [k,v] of ready)historyIn.set(k,v);
+  batch=[];
+  const changedN=[...ready.keys()].filter(k=>changed(keyMap.get(k))).length;
+  notice($('loadResult'),'从上次答卷带入 '+ready.size+' 项。'+(changedN?changedN+' 项依据有变化或冲突，需重新填写。':'')+'本页已有回答保留，带入项待你核对。');
+}
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ $('file').value='';$('load').disabled=true;
+ try{
+  if(file.size>1000000)throw Error();
+  carry(JSON.parse(await file.text()),file.name);build();saveDraft();
+ }catch{notice($('loadResult'),'未能读取答卷。请重新导入同一项目、同一版本的 JSON 答卷。本页回答已保留。',true)}
+ finally{$('load').disabled=false}
+};
+document.title='00 项目画像 · '+model.project;$('title').textContent=model.project+' '+model.version;
+$('stamp').textContent='生成于 '+model.generatedAt.slice(0,16).replace('T',' ')+'  ·  每项预填均附来源';
+const sendButton=$('submit'), submitInfo=$('submitInfo'), receiptKey=baseKey+'.receipt';
+let busy=false, submitted=false;
+function cachedReceipt(){
+ try{
+  const receipt=JSON.parse(localStorage.getItem(receiptKey));
+  if(matches(receipt))return receipt;
+ }catch{}
+ return null;
+}
+const confirmed=model.receiver&&cachedReceipt();
+// A draft may belong to another tab. Never pair it with a published receipt.
+if(!confirmed)restore();
+if(model.previous&&!historyIn.size){
+ try{carry(model.previous,model.previousName)}
+ catch{notice($('loadResult'),'旧答卷格式不符，未带入。请核对项目版本和题目。',true)}
+}
+function restoreSubmitted(receipt){
+ const {answers,deferred}=receipt.snapshot||{};
+ if(!Array.isArray(answers)||!Array.isArray(deferred)||answers.length!==receipt.count)return false;
+ const rows=new Map();
+ for(const a of answers){
+  const q=keyMap.get(a?.id);
+  if(!q||rows.has(q.id)||a.fingerprint!==q.fingerprint||!valid(q,a.value))return false;
+  const mode=!sourced(q)?'input':fmt(a.value)===fmt(before(q))?'ok':'manual';
+  if(a.status!==({input:'本次填写',ok:'已确认',manual:'已修正'})[mode])return false;
+  rows.set(q.id,{mode,value:a.value});
+ }
+ for(const id of deferred){
+  const q=keyMap.get(id);
+  if(!q||rows.has(id)||!sourced(q))return false;
+  rows.set(id,{mode:'later',value:before(q)});
+ }
+ inputs=rows;
+ if([...rows.keys()].some(id=>!active(keyMap.get(id)))){inputs.clear();return false}
+ return true;
+}
+const hasSnapshot=confirmed&&restoreSubmitted(confirmed);
+build();
+function lock(on){
+ document.querySelectorAll('#check button,#check input,#check textarea,#fill button,#fill input,#fill textarea,#retry,#submit').forEach(el=>{el.disabled=on});
+ if(!on)update(false);
+}
+function completed(result,focus,snapshot){
+ submitted=true;
+ lock(true);
+ let cacheFailed=false;
+ if(snapshot){
+  // A single local write binds the acknowledgment to exactly the submitted rows.
+  try{localStorage.setItem(receiptKey,JSON.stringify({...result,snapshot}))}catch{cacheFailed=true}
+ }
+ $('state').textContent='问卷完成 · Agent 可读';$('state').className='caption done';
+ $('handoff').textContent='本轮已锁定。如要补充或改动，可请 Agent 新开一轮，原答卷会保留。';
+ $('storage').textContent=cacheFailed?'本轮已提交，但浏览器未能保存回执。重新打开前，请让 Agent 核对本轮状态。':'仅已提交的答案可供 Agent 采用。';$('retry').hidden=true;
+ sendButton.textContent='已提交';
+ notice(submitInfo,'问卷完成，Agent 可读取 '+result.count+' 项回答。\n'+result.path+'\n提交于 '+new Date(result.submittedAt).toLocaleString('zh-CN'));
+ submitInfo.classList.add('done');if(focus)submitInfo.focus();
+}
+function anotherTab(){
+ if(submitted||busy||!cachedReceipt())return false;
+ submitted=true;lock(true);
+ $('state').textContent='其他页面已提交 · 本页为草稿';
+ const message='本轮已在其他页面提交。这里的草稿没有合并。请先复制要保留的内容，再刷新查看已提交的回答。';
+ notice($('loadResult'),message);notice(submitInfo,message);
+ $('handoff').textContent='本页仅供查看草稿，不能覆盖本轮答卷。';
+ $('storage').textContent='需要改动已提交的回答时，可请 Agent 新开一轮。';
+ $('retry').hidden=true;sendButton.textContent='已由其他页面提交';
+ return true;
+}
+function matches(result){
+ return result?.generationId===model.generationId&&result.status==='submitted'&&result.readable===true&&
+ result.path==='工作流/答卷/'+model.generationId+'.json'&&Number.isInteger(result.count)&&result.count>0&&Number.isFinite(Date.parse(result.submittedAt));
+}
+if(model.receiver){
+ $('state').hidden=sendButton.hidden=false;
+ const endpoint='http://127.0.0.1:'+model.receiver.port+'/form/'+model.generationId;
+ if(confirmed){
+  completed(confirmed,false);
+  if(!hasSnapshot){
+   for(const name of ['check','fill','jump','peek','triggers'])$(name).hidden=true;
+   notice($('loadResult'),'本轮有提交回执，但浏览器缺少可核对的回答。请让 Agent 通过本轮正式答卷核对。',true);
+  }
+ }
+ window.addEventListener('storage',event=>{if(event.key===receiptKey)anotherTab()});
+ window.addEventListener('pageshow',()=>anotherTab());
+ sendButton.onclick=async()=>{
+  if(busy||submitted||anotherTab())return;
+  const answers=collect(submitInfo,'提交');if(!answers)return;
+  const deferred=current().filter(q=>mode(q)==='later').map(q=>q.id);
+  const {schema,projectId,version,generationId}=model;
+  busy=true;lock(true);sendButton.textContent='正在提交…';
+  notice(submitInfo,'正在写入本项目，等待保存确认…');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  let reason='未收到本机接收程序的确认。可请 Agent 检查本轮状态并恢复接收，再重试提交。';
+  try{
+   const response=await fetch(endpoint,{method:'POST',signal:controller.signal,credentials:'omit',redirect:'error',
+    headers:{'Content-Type':'application/json','X-Intake-Key':model.receiver.key},
+    body:JSON.stringify({schema,projectId,version,generationId,answers,deferred})});
+   const receipt=await response.json();
+   if(!response.ok||!matches(receipt)||receipt.count!==answers.length){
+    if(typeof receipt?.error==='string')reason=receipt.error;
+    throw Error();
+   }
+   completed(receipt,true,{answers,deferred});
+  }catch{
+   lock(false);sendButton.textContent='重试提交';
+   notice(submitInfo,reason+' 草稿仍保留在本页。',true);submitInfo.focus();
+  }finally{clearTimeout(timer);busy=false;anotherTab()}
+ };
+}else{
+ for(const id of ['load','save','md'])$(id).hidden=false;
+ $('handoff').textContent='静态预览，可下载备份。此页无法提交，Agent 不会采用下载文件。';
+}
+</script>
+</body>
+</html>

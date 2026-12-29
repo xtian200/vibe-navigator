@@ -1,0 +1,15 @@
+{
+  "name": "vibe-navigator-examples",
+  "private": true,
+  "description": "Vibe Navigator 示例的可选浏览器验证工具",
+  "scripts": {
+    "test": "node tools/browser.cjs",
+    "test:cards": "node tools/browser.cjs cards",
+    "test:tour": "node tools/browser.cjs tour"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

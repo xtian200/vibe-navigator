@@ -1,0 +1,2662 @@
+{
+  "playwright": "1.66.1",
+  "axe": "4.14.1",
+  "before": {
+    "cards": "b5a3fa42b83c21ded89ff9f2c67c12c0a2d5334906c71a5176e459a527b0201a",
+    "tour": "ad4302dd1d37fd1a0e2f44ef8f850d5c16feb92ffb3dbad62e548ed8b2769117"
+  },
+  "runs": [
+    {
+      "page": "cards",
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "width": 1440,
+      "touch": false,
+      "mobile": false,
+      "keys": [
+        "pairs",
+        "开始自测",
+        "查看答案",
+        "还要再练",
+        "查看答案",
+        "还要再练",
+        "已经掌握",
+        "还要再练",
+        "已经掌握",
+        "只练错题"
+      ],
+      "steps": [
+        "三题用键盘完成 2+1，重练只出现第一题，改判后 1+0，再练和编辑可用",
+        "原文保留并可修正后完成 2 题 · 请至少填写一道题和答案。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 3 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "长文本不溢出。刷新恢复原样题，浏览器本地存储和会话存储均为空"
+      ],
+      "shots": [
+        {
+          "file": "cards-chrome-1440-entry.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-1440-answer.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-1440-review.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-1440-done.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-1440-error.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-1440-recover.png",
+          "height": 900
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "输入样题",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "答案隐藏",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "揭示答案",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "一题待重练",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "重练完成",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 0",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 1",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "修正后完成",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 2",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 3",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "长文本",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "tour",
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "width": 1440,
+      "touch": false,
+      "mobile": false,
+      "keys": [
+        "A · 离线自测卡",
+        "B · 借阅台账",
+        "从旧代码接入",
+        "补齐旧数据语义",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据"
+      ],
+      "steps": [
+        "cards/1 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "cards/3 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/5 全表、两条方向和原文一致",
+        "cards/6 全表、两条方向和原文一致",
+        "cards/7 全表、两条方向和原文一致",
+        "cards/8 全表、两条方向和原文一致",
+        "cards/9 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "library/2 全表、两条方向和原文一致",
+        "library/3 全表、两条方向和原文一致",
+        "library/4 全表、两条方向和原文一致",
+        "library/5 全表、两条方向和原文一致",
+        "library/6 全表、两条方向和原文一致",
+        "library/7 全表、两条方向和原文一致",
+        "library/8 全表、两条方向和原文一致",
+        "library/9 全表、两条方向和原文一致",
+        "library/10 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "键盘、触控或鼠标、刷新、前进后退、坏地址恢复和只读存储均已核对"
+      ],
+      "shots": [
+        {
+          "file": "tour-chrome-1440-start.png",
+          "height": 935
+        },
+        {
+          "file": "tour-chrome-1440-cards-4.png",
+          "height": 935
+        },
+        {
+          "file": "tour-chrome-1440-cards-9.png",
+          "height": 935
+        },
+        {
+          "file": "tour-chrome-1440-library-8.png",
+          "height": 935
+        },
+        {
+          "file": "tour-chrome-1440-library-10.png",
+          "height": 935
+        },
+        {
+          "file": "tour-chrome-1440-error.png",
+          "height": 1022
+        },
+        {
+          "file": "tour-chrome-1440-recover.png",
+          "height": 935
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "起点",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 9",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 9",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13
+        },
+        {
+          "tag": "library · 8",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 8",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "library · 10",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 10",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14
+        },
+        {
+          "tag": "无效位置",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "恢复后",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "cards",
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "width": 375,
+      "touch": true,
+      "mobile": true,
+      "keys": [
+        "pairs",
+        "开始自测",
+        "查看答案",
+        "还要再练",
+        "查看答案",
+        "还要再练",
+        "已经掌握",
+        "还要再练",
+        "已经掌握",
+        "只练错题"
+      ],
+      "steps": [
+        "三题用键盘完成 2+1，重练只出现第一题，改判后 1+0，再练和编辑可用",
+        "原文保留并可修正后完成 2 题 · 请至少填写一道题和答案。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 3 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "长文本不溢出。刷新恢复原样题，浏览器本地存储和会话存储均为空"
+      ],
+      "shots": [
+        {
+          "file": "cards-chrome-375-entry.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-375-answer.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-375-review.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-375-done.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-375-error.png",
+          "height": 900
+        },
+        {
+          "file": "cards-chrome-375-recover.png",
+          "height": 900
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "输入样题",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "答案隐藏",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "揭示答案",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "一题待重练",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "重练完成",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 0",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 1",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "修正后完成",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 2",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 3",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 4",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "长文本",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "tour",
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "width": 375,
+      "touch": true,
+      "mobile": true,
+      "keys": [
+        "A · 离线自测卡",
+        "B · 借阅台账",
+        "01  从旧代码接入"
+      ],
+      "steps": [
+        "cards/1 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "cards/3 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/5 全表、两条方向和原文一致",
+        "cards/6 全表、两条方向和原文一致",
+        "cards/7 全表、两条方向和原文一致",
+        "cards/8 全表、两条方向和原文一致",
+        "cards/9 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "library/2 全表、两条方向和原文一致",
+        "library/3 全表、两条方向和原文一致",
+        "library/4 全表、两条方向和原文一致",
+        "library/5 全表、两条方向和原文一致",
+        "library/6 全表、两条方向和原文一致",
+        "library/7 全表、两条方向和原文一致",
+        "library/8 全表、两条方向和原文一致",
+        "library/9 全表、两条方向和原文一致",
+        "library/10 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "键盘、触控或鼠标、刷新、前进后退、坏地址恢复和只读存储均已核对"
+      ],
+      "shots": [
+        {
+          "file": "tour-chrome-375-start.png",
+          "height": 1442
+        },
+        {
+          "file": "tour-chrome-375-cards-4.png",
+          "height": 1464
+        },
+        {
+          "file": "tour-chrome-375-cards-9.png",
+          "height": 1410
+        },
+        {
+          "file": "tour-chrome-375-library-8.png",
+          "height": 1442
+        },
+        {
+          "file": "tour-chrome-375-library-10.png",
+          "height": 1468
+        },
+        {
+          "file": "tour-chrome-375-error.png",
+          "height": 1592
+        },
+        {
+          "file": "tour-chrome-375-recover.png",
+          "height": 1442
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "起点",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 4",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 4",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 9",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 9",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "library · 8",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 8",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "library · 10",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 10",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "无效位置",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 5,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "恢复后",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "cards",
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "width": 320,
+      "touch": true,
+      "mobile": true,
+      "keys": [
+        "pairs",
+        "开始自测",
+        "查看答案",
+        "还要再练",
+        "查看答案",
+        "还要再练",
+        "已经掌握",
+        "还要再练",
+        "已经掌握",
+        "只练错题"
+      ],
+      "steps": [
+        "三题用键盘完成 2+1，重练只出现第一题，改判后 1+0，再练和编辑可用",
+        "原文保留并可修正后完成 2 题 · 请至少填写一道题和答案。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 3 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "长文本不溢出。刷新恢复原样题，浏览器本地存储和会话存储均为空"
+      ],
+      "shots": [
+        {
+          "file": "cards-chrome-320-entry.png",
+          "height": 710
+        },
+        {
+          "file": "cards-chrome-320-answer.png",
+          "height": 710
+        },
+        {
+          "file": "cards-chrome-320-review.png",
+          "height": 710
+        },
+        {
+          "file": "cards-chrome-320-done.png",
+          "height": 710
+        },
+        {
+          "file": "cards-chrome-320-error.png",
+          "height": 753
+        },
+        {
+          "file": "cards-chrome-320-recover.png",
+          "height": 710
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "输入样题",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "答案隐藏",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "揭示答案",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "一题待重练",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "重练完成",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 0",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 1",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "修正后完成",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 2",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 3",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 4",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "长文本",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "tour",
+      "browser": "chrome",
+      "version": "159.0.8154.113",
+      "width": 320,
+      "touch": true,
+      "mobile": true,
+      "keys": [
+        "A · 离线自测卡",
+        "B · 借阅台账",
+        "01  从旧代码接入"
+      ],
+      "steps": [
+        "cards/1 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "cards/3 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/5 全表、两条方向和原文一致",
+        "cards/6 全表、两条方向和原文一致",
+        "cards/7 全表、两条方向和原文一致",
+        "cards/8 全表、两条方向和原文一致",
+        "cards/9 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "library/2 全表、两条方向和原文一致",
+        "library/3 全表、两条方向和原文一致",
+        "library/4 全表、两条方向和原文一致",
+        "library/5 全表、两条方向和原文一致",
+        "library/6 全表、两条方向和原文一致",
+        "library/7 全表、两条方向和原文一致",
+        "library/8 全表、两条方向和原文一致",
+        "library/9 全表、两条方向和原文一致",
+        "library/10 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "键盘、触控或鼠标、刷新、前进后退、坏地址恢复和只读存储均已核对"
+      ],
+      "shots": [
+        {
+          "file": "tour-chrome-320-start.png",
+          "height": 1462
+        },
+        {
+          "file": "tour-chrome-320-cards-4.png",
+          "height": 1511
+        },
+        {
+          "file": "tour-chrome-320-cards-9.png",
+          "height": 1533
+        },
+        {
+          "file": "tour-chrome-320-library-8.png",
+          "height": 1515
+        },
+        {
+          "file": "tour-chrome-320-library-10.png",
+          "height": 1489
+        },
+        {
+          "file": "tour-chrome-320-error.png",
+          "height": 1613
+        },
+        {
+          "file": "tour-chrome-320-recover.png",
+          "height": 1489
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "起点",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 4",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 4",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 9",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 9",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "library · 8",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 8",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "library · 10",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 10",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "无效位置",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 5,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "恢复后",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "cards",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1440,
+      "touch": false,
+      "mobile": false,
+      "keys": [
+        "pairs",
+        "开始自测",
+        "查看答案",
+        "还要再练",
+        "查看答案",
+        "还要再练",
+        "已经掌握",
+        "还要再练",
+        "已经掌握",
+        "只练错题"
+      ],
+      "steps": [
+        "三题用键盘完成 2+1，重练只出现第一题，改判后 1+0，再练和编辑可用",
+        "原文保留并可修正后完成 2 题 · 请至少填写一道题和答案。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 3 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "长文本不溢出。刷新恢复原样题，浏览器本地存储和会话存储均为空"
+      ],
+      "shots": [
+        {
+          "file": "cards-firefox-1440-entry.png",
+          "height": 900
+        },
+        {
+          "file": "cards-firefox-1440-answer.png",
+          "height": 900
+        },
+        {
+          "file": "cards-firefox-1440-review.png",
+          "height": 900
+        },
+        {
+          "file": "cards-firefox-1440-done.png",
+          "height": 900
+        },
+        {
+          "file": "cards-firefox-1440-error.png",
+          "height": 900
+        },
+        {
+          "file": "cards-firefox-1440-recover.png",
+          "height": 900
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "输入样题",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "答案隐藏",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "揭示答案",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "一题待重练",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "重练完成",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 0",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 1",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "修正后完成",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 2",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 3",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "长文本",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "tour",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1440,
+      "touch": false,
+      "mobile": false,
+      "keys": [
+        "A · 离线自测卡",
+        "B · 借阅台账",
+        "从旧代码接入",
+        "补齐旧数据语义",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据"
+      ],
+      "steps": [
+        "cards/1 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "cards/3 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/5 全表、两条方向和原文一致",
+        "cards/6 全表、两条方向和原文一致",
+        "cards/7 全表、两条方向和原文一致",
+        "cards/8 全表、两条方向和原文一致",
+        "cards/9 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "library/2 全表、两条方向和原文一致",
+        "library/3 全表、两条方向和原文一致",
+        "library/4 全表、两条方向和原文一致",
+        "library/5 全表、两条方向和原文一致",
+        "library/6 全表、两条方向和原文一致",
+        "library/7 全表、两条方向和原文一致",
+        "library/8 全表、两条方向和原文一致",
+        "library/9 全表、两条方向和原文一致",
+        "library/10 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "键盘、触控或鼠标、刷新、前进后退、坏地址恢复和只读存储均已核对"
+      ],
+      "shots": [
+        {
+          "file": "tour-firefox-1440-start.png",
+          "height": 936
+        },
+        {
+          "file": "tour-firefox-1440-cards-4.png",
+          "height": 936
+        },
+        {
+          "file": "tour-firefox-1440-cards-9.png",
+          "height": 936
+        },
+        {
+          "file": "tour-firefox-1440-library-8.png",
+          "height": 936
+        },
+        {
+          "file": "tour-firefox-1440-library-10.png",
+          "height": 936
+        },
+        {
+          "file": "tour-firefox-1440-error.png",
+          "height": 1023
+        },
+        {
+          "file": "tour-firefox-1440-recover.png",
+          "height": 936
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "起点",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 9",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 9",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13
+        },
+        {
+          "tag": "library · 8",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 8",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "library · 10",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 10",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14
+        },
+        {
+          "tag": "无效位置",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "恢复后",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "cards",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 320,
+      "touch": true,
+      "mobile": false,
+      "keys": [
+        "pairs",
+        "开始自测",
+        "查看答案",
+        "还要再练",
+        "查看答案",
+        "还要再练",
+        "已经掌握",
+        "还要再练",
+        "已经掌握",
+        "只练错题"
+      ],
+      "steps": [
+        "三题用键盘完成 2+1，重练只出现第一题，改判后 1+0，再练和编辑可用",
+        "原文保留并可修正后完成 2 题 · 请至少填写一道题和答案。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 3 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "长文本不溢出。刷新恢复原样题，浏览器本地存储和会话存储均为空"
+      ],
+      "shots": [
+        {
+          "file": "cards-firefox-320-entry.png",
+          "height": 710
+        },
+        {
+          "file": "cards-firefox-320-answer.png",
+          "height": 710
+        },
+        {
+          "file": "cards-firefox-320-review.png",
+          "height": 710
+        },
+        {
+          "file": "cards-firefox-320-done.png",
+          "height": 710
+        },
+        {
+          "file": "cards-firefox-320-error.png",
+          "height": 753
+        },
+        {
+          "file": "cards-firefox-320-recover.png",
+          "height": 710
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "输入样题",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "答案隐藏",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "揭示答案",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "一题待重练",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "重练完成",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 0",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 1",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "修正后完成",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 2",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 3",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 4",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "长文本",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "tour",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 320,
+      "touch": true,
+      "mobile": false,
+      "keys": [
+        "A · 离线自测卡",
+        "B · 借阅台账",
+        "01  从旧代码接入"
+      ],
+      "steps": [
+        "cards/1 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "cards/3 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/5 全表、两条方向和原文一致",
+        "cards/6 全表、两条方向和原文一致",
+        "cards/7 全表、两条方向和原文一致",
+        "cards/8 全表、两条方向和原文一致",
+        "cards/9 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "library/2 全表、两条方向和原文一致",
+        "library/3 全表、两条方向和原文一致",
+        "library/4 全表、两条方向和原文一致",
+        "library/5 全表、两条方向和原文一致",
+        "library/6 全表、两条方向和原文一致",
+        "library/7 全表、两条方向和原文一致",
+        "library/8 全表、两条方向和原文一致",
+        "library/9 全表、两条方向和原文一致",
+        "library/10 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "键盘、触控或鼠标、刷新、前进后退、坏地址恢复和只读存储均已核对"
+      ],
+      "shots": [
+        {
+          "file": "tour-firefox-320-start.png",
+          "height": 1463
+        },
+        {
+          "file": "tour-firefox-320-cards-4.png",
+          "height": 1512
+        },
+        {
+          "file": "tour-firefox-320-cards-9.png",
+          "height": 1534
+        },
+        {
+          "file": "tour-firefox-320-library-8.png",
+          "height": 1516
+        },
+        {
+          "file": "tour-firefox-320-library-10.png",
+          "height": 1490
+        },
+        {
+          "file": "tour-firefox-320-error.png",
+          "height": 1614
+        },
+        {
+          "file": "tour-firefox-320-recover.png",
+          "height": 1490
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "起点",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 4",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 4",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 9",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 9",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "library · 8",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 8",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "library · 10",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 10",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "无效位置",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 5,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "恢复后",
+          "width": 320,
+          "height": 710,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "cards",
+      "browser": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "touch": false,
+      "mobile": false,
+      "keys": [
+        "pairs",
+        "开始自测",
+        "查看答案",
+        "还要再练",
+        "查看答案",
+        "还要再练",
+        "已经掌握",
+        "还要再练",
+        "已经掌握",
+        "只练错题"
+      ],
+      "steps": [
+        "三题用键盘完成 2+1，重练只出现第一题，改判后 1+0，再练和编辑可用",
+        "原文保留并可修正后完成 2 题 · 请至少填写一道题和答案。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 3 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "长文本不溢出。刷新恢复原样题，浏览器本地存储和会话存储均为空"
+      ],
+      "shots": [
+        {
+          "file": "cards-webkit-1440-entry.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-1440-answer.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-1440-review.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-1440-done.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-1440-error.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-1440-recover.png",
+          "height": 900
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "输入样题",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "答案隐藏",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "揭示答案",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "一题待重练",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "重练完成",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 0",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 1",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "修正后完成",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 2",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 3",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "长文本",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "tour",
+      "browser": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "touch": false,
+      "mobile": false,
+      "keys": [
+        "A · 离线自测卡",
+        "B · 借阅台账",
+        "从旧代码接入",
+        "补齐旧数据语义",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据",
+        "展开本轮原始报表与判断依据"
+      ],
+      "steps": [
+        "cards/1 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "cards/3 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/5 全表、两条方向和原文一致",
+        "cards/6 全表、两条方向和原文一致",
+        "cards/7 全表、两条方向和原文一致",
+        "cards/8 全表、两条方向和原文一致",
+        "cards/9 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "library/2 全表、两条方向和原文一致",
+        "library/3 全表、两条方向和原文一致",
+        "library/4 全表、两条方向和原文一致",
+        "library/5 全表、两条方向和原文一致",
+        "library/6 全表、两条方向和原文一致",
+        "library/7 全表、两条方向和原文一致",
+        "library/8 全表、两条方向和原文一致",
+        "library/9 全表、两条方向和原文一致",
+        "library/10 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "键盘、触控或鼠标、刷新、前进后退、坏地址恢复和只读存储均已核对"
+      ],
+      "shots": [
+        {
+          "file": "tour-webkit-1440-start.png",
+          "height": 936
+        },
+        {
+          "file": "tour-webkit-1440-cards-4.png",
+          "height": 936
+        },
+        {
+          "file": "tour-webkit-1440-cards-9.png",
+          "height": 936
+        },
+        {
+          "file": "tour-webkit-1440-library-8.png",
+          "height": 936
+        },
+        {
+          "file": "tour-webkit-1440-library-10.png",
+          "height": 936
+        },
+        {
+          "file": "tour-webkit-1440-error.png",
+          "height": 1023
+        },
+        {
+          "file": "tour-webkit-1440-recover.png",
+          "height": 936
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "起点",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 4",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 9",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 9",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13
+        },
+        {
+          "tag": "library · 8",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 8",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "library · 10",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 10",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14
+        },
+        {
+          "tag": "无效位置",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 14,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "恢复后",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 13,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "cards",
+      "browser": "webkit",
+      "version": "27.2",
+      "width": 375,
+      "touch": true,
+      "mobile": true,
+      "keys": [
+        "pairs",
+        "开始自测",
+        "查看答案",
+        "还要再练",
+        "查看答案",
+        "还要再练",
+        "已经掌握",
+        "还要再练",
+        "已经掌握",
+        "只练错题"
+      ],
+      "steps": [
+        "三题用键盘完成 2+1，重练只出现第一题，改判后 1+0，再练和编辑可用",
+        "原文保留并可修正后完成 2 题 · 请至少填写一道题和答案。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 3 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "原文保留并可修正后完成 2 题 · 第 1 行需要两列非空文字。 原文已保留，请修改后重新开始。",
+        "长文本不溢出。刷新恢复原样题，浏览器本地存储和会话存储均为空"
+      ],
+      "shots": [
+        {
+          "file": "cards-webkit-375-entry.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-375-answer.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-375-review.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-375-done.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-375-error.png",
+          "height": 900
+        },
+        {
+          "file": "cards-webkit-375-recover.png",
+          "height": 900
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "输入样题",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "答案隐藏",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "揭示答案",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "一题待重练",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "重练完成",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 0",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 1",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "修正后完成",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 2,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "输入错误 2",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 3",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "输入错误 4",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 1
+        },
+        {
+          "tag": "长文本",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 3,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "page": "tour",
+      "browser": "webkit",
+      "version": "27.2",
+      "width": 375,
+      "touch": true,
+      "mobile": true,
+      "keys": [
+        "A · 离线自测卡",
+        "B · 借阅台账",
+        "01  从旧代码接入"
+      ],
+      "steps": [
+        "cards/1 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "cards/3 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/5 全表、两条方向和原文一致",
+        "cards/6 全表、两条方向和原文一致",
+        "cards/7 全表、两条方向和原文一致",
+        "cards/8 全表、两条方向和原文一致",
+        "cards/9 全表、两条方向和原文一致",
+        "library/1 全表、两条方向和原文一致",
+        "library/2 全表、两条方向和原文一致",
+        "library/3 全表、两条方向和原文一致",
+        "library/4 全表、两条方向和原文一致",
+        "library/5 全表、两条方向和原文一致",
+        "library/6 全表、两条方向和原文一致",
+        "library/7 全表、两条方向和原文一致",
+        "library/8 全表、两条方向和原文一致",
+        "library/9 全表、两条方向和原文一致",
+        "library/10 全表、两条方向和原文一致",
+        "cards/4 全表、两条方向和原文一致",
+        "cards/1 全表、两条方向和原文一致",
+        "cards/2 全表、两条方向和原文一致",
+        "键盘、触控或鼠标、刷新、前进后退、坏地址恢复和只读存储均已核对"
+      ],
+      "shots": [
+        {
+          "file": "tour-webkit-375-start.png",
+          "height": 1449
+        },
+        {
+          "file": "tour-webkit-375-cards-4.png",
+          "height": 1471
+        },
+        {
+          "file": "tour-webkit-375-cards-9.png",
+          "height": 1440
+        },
+        {
+          "file": "tour-webkit-375-library-8.png",
+          "height": 1449
+        },
+        {
+          "file": "tour-webkit-375-library-10.png",
+          "height": 1475
+        },
+        {
+          "file": "tour-webkit-375-error.png",
+          "height": 1599
+        },
+        {
+          "file": "tour-webkit-375-recover.png",
+          "height": 1449
+        }
+      ],
+      "inspections": [
+        {
+          "tag": "起点",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 4",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 4",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "cards · 9",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 cards 9",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "library · 8",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 8",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "library · 10",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "完整报告 library 10",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4
+        },
+        {
+          "tag": "无效位置",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 5,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "tag": "恢复后",
+          "width": 375,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0,
+          "clipped": [],
+          "controls": 4,
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "status": "pass"
+    }
+  ],
+  "status": "pass",
+  "after": {
+    "cards": "b5a3fa42b83c21ded89ff9f2c67c12c0a2d5334906c71a5176e459a527b0201a",
+    "tour": "ad4302dd1d37fd1a0e2f44ef8f850d5c16feb92ffb3dbad62e548ed8b2769117"
+  }
+}

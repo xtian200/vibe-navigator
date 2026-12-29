@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/bench/
+/lab/
+/dist/
+/test-results/
+工作流/
+*.sqlite*
+*.db
+*.db-*
+*.log

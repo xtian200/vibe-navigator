@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Vibe Navigator · 案例回放</title>
+<style>
+:root{--ink:#162f34;--paper:#fffefa;--wash:#f3f4ee;--sub:#506264;--rule:#d3dcd6;--green:#075c4b;--mint:#e3f0e8;--rust:#9b3f1d;--orange:#fcf0e7;--space:clamp(16px,2.4vw,36px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:var(--wash);overflow-wrap:anywhere}
+h1,h2,p,pre,ol{margin:0}
+button,select,summary{min-height:42px;font-family:inherit;font-size:15px;cursor:pointer;color:inherit}
+button,select{border:1px solid #96aba7;background:var(--paper);border-radius:5px;padding:8px 16px;font-weight:600}
+button:hover,select:hover{background:var(--mint);border-color:var(--green)}
+button:active{box-shadow:inset 0 0 0 2px #89afa1}
+button:disabled{background:#ecede8;color:#667174;border-color:#d1d8d4;cursor:default;box-shadow:none}
+button:focus-visible,select:focus-visible,summary:focus-visible,h1:focus{outline:3px solid #aa4b26;outline-offset:3px}
+.primary:not(:disabled),.pick[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.primary:not(:disabled):hover,.pick[aria-pressed=true]:hover{background:#034638}
+.top,main,footer{width:min(1220px,94%);margin:auto}
+.top,.brand,.choices,.path,.line,.navs,.bar,.warning{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{padding:24px 0 20px;border-bottom:1px solid #a3b2ac}
+.brand{justify-content:start;gap:10px}
+.brand strong{letter-spacing:-.45px;font-size:21px}
+.brand span{font-size:14px;color:var(--sub);border-left:1px solid #abbaaf;padding-left:12px;margin-left:5px}
+.brand svg{width:30px;height:30px}
+.choices{gap:8px}
+main{display:grid;grid-template-columns:252px minmax(0,1fr);gap:var(--space);margin-top:24px;align-items:start}
+aside{padding:10px 0}
+.tag{font-size:13px;letter-spacing:.08em;color:var(--green);font-weight:750}
+aside h2{font-size:24px;margin:6px 0 2px;line-height:1.5}
+#goal{font-size:15px;color:var(--sub);line-height:1.65}
+#timeline{list-style:none;margin:22px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+#timeline li{position:relative}
+#timeline li+li:before{position:absolute;top:-5px;left:18px;bottom:50%;width:1px;background:#98aca4;content:'';pointer-events:none}
+#timeline li:not(:last-child):after{position:absolute;top:50%;left:18px;bottom:-1px;width:1px;background:#98aca4;content:'';pointer-events:none}
+#timeline button{position:relative;display:flex;align-items:center;text-align:left;width:100%;gap:14px;background:transparent;border:1px solid transparent;min-height:48px;padding:8px 4px 8px 11px;font-weight:500}
+#timeline button:before{display:block;content:'';flex:0 0 auto;background:var(--wash);border:2px solid #7d9690;width:9px;height:9px;border-radius:50%;position:relative;z-index:1}
+#timeline button:hover{background:#e1e9e2}
+#timeline button[aria-current=step]{background:var(--green);color:#fff;font-weight:700}
+#timeline button[aria-current=step]:before{background:white;border-color:white;outline:3px solid #498b79}
+#timeline button[aria-current=step]:focus-visible{outline-color:var(--rust)}
+#jump{display:none}
+#sheet{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--green);padding:20px var(--space) 22px}
+.navs{gap:8px}
+.navs button{padding:7px 14px}
+.path{justify-content:start;gap:10px;font-size:14px;color:var(--sub)}
+#position{font-variant-numeric:tabular-nums}
+#phase{border-left:1px solid #a0b1ad;padding-left:10px;color:var(--green);font-weight:700}
+h1{font-size:clamp(23px,2.35vw,34px);letter-spacing:-.025em;line-height:1.35;margin:12px 0 9px}
+#learned{font-size:16px;line-height:1.75;max-width:56em}
+.bar{margin-top:20px;margin-bottom:7px}
+.bar h2,#directions h2{font-size:18px}
+#delta{font-size:14px;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);line-height:1.5}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:middle}
+thead th{font-size:14px;color:white;background:#203f41;font-weight:550}
+tbody th{font-weight:550}
+td:nth-child(3),thead th:nth-child(3){text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650}
+tbody tr.changed{background:var(--mint)}
+tbody tr.changed th{box-shadow:inset 3px 0 0 var(--green)}
+tr.critical td:last-child{color:var(--rust);font-weight:700}
+tbody tr.critical.changed{background:var(--orange)}
+tbody tr.critical.changed th{box-shadow:inset 3px 0 0 var(--rust)}
+small,.note{display:block;color:var(--sub);font-size:13px;line-height:1.6}
+.note{margin:10px 0 17px}
+#actions{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:10px;margin:6px 0 18px}
+#actions b{font-size:15px;color:var(--green)}
+#actions p{font-size:14px;color:var(--sub);margin-top:2px}
+details{border-top:1px solid var(--rule);padding-top:6px}
+summary{color:var(--green);font-weight:650;padding:9px 0}
+summary:hover{text-decoration:underline}
+pre{font:14px/1.8 ui-monospace,Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;background:#f4f5ef;padding:15px;overflow-wrap:anywhere}
+footer{padding:16px 0 28px}
+.warning{margin:15px auto 0;padding:14px;color:var(--rust);background:var(--orange);border:1px solid #b96f51;width:min(1220px,94%)}
+[hidden]{display:none!important}
+@media(max-width:980px){
+  main{grid-template-columns:206px minmax(0,1fr);gap:15px}
+  #sheet{padding:15px}th,td{padding:8px 6px} #timeline button{font-size:14px;gap:10px}
+}
+@media(max-width:830px){
+  main{display:block;margin-top:0}aside{padding:14px 0}
+  #timeline,aside .tag,aside h2,#goal{display:none}
+  #jump{display:flex;align-items:center;gap:10px}
+  #jump label{font-weight:600;white-space:nowrap;font-size:14px}
+  select{width:100%;min-width:0}
+  .top{padding:15px 0;gap:12px}
+  .brand strong{font-size:19px}.brand svg{width:25px;height:25px}
+  .choices button{font-size:14px;padding:8px 10px}
+  .navs button{font-size:14px;padding:7px 11px}
+  .bar{margin-top:16px}
+}
+@media(max-width:640px){
+  .top,main,footer{width:94%}
+  .choices{flex:1 0 100%;gap:5px}.pick{flex:1;padding:8px 2px!important}
+  #sheet{padding:13px 12px}
+  #actions{grid-template-columns:1fr}
+  .brand{gap:8px}.brand span{font-size:13px;margin-left:0;padding-left:8px}
+  .line,.bar{gap:6px}.path{font-size:13px;gap:6px}
+  #phase{padding-left:6px}.navs{width:100%;gap:8px}.navs button{flex:1}
+  #learned{font-size:15px}#delta{font-size:13px}
+  table,tbody{display:block}
+  thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--rule);padding:9px 10px;gap:2px 6px}
+  tr:last-child{border-bottom:1px solid var(--rule)}
+  tbody tr.changed{border-left:3px solid var(--green)}
+  tbody tr.changed.critical{border-left-color:var(--rust)}
+  tbody tr th{font-weight:700}
+  tbody tr td,tbody tr th{border:none;padding:0;box-shadow:none!important}
+  tbody tr td:nth-child(2){grid-column:1/-1;color:var(--sub)}
+  tbody tr td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+  tbody tr td:nth-child(3):before{content:'必要项 ';font-size:12px;font-weight:400;color:var(--sub)}
+  tbody tr td:last-child{grid-column:1/-1}
+  tbody tr td:last-child:before{content:'结论 · ';color:var(--sub);font-weight:400}
+  pre{font-size:13px;padding:10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M3 5H16V15H29M3 27H16V15" stroke="#075c4b" stroke-width="3"/><circle cx="4" cy="5" r="3.8" fill="#075c4b"/><circle cx="4" cy="27" r="3.8" fill="#075c4b"/><circle cx="27" cy="15" r="5" fill="#a54622"/></svg>
+    <strong>Vibe Navigator</strong><span>案例回放</span>
+  </div>
+  <nav class="choices" aria-label="选择案例">
+    <button class="pick" id="cards">A · 离线自测卡</button>
+    <button class="pick" id="library">B · 借阅台账</button>
+  </nav>
+</header>
+<div class="warning" hidden id="warning">
+  <p role="alert">找不到这个回放位置。已暂时显示第一个案例，原始记录不受影响。</p>
+  <button id="reset">回到案例起点</button>
+</div>
+<main>
+  <aside aria-label="选择回放位置">
+    <div class="tag" id="kind"></div>
+    <h2 id="label"></h2><p id="goal"></p>
+    <ol id="timeline"></ol>
+    <div id="jump"><label for="select">跳到</label><select id="select"></select></div>
+  </aside>
+  <article id="sheet">
+    <div class="line">
+      <div class="path"><span id="position"></span><span id="phase"></span></div>
+      <div class="navs"><button id="prev">上一条</button><button class="primary" id="next">下一条</button></div>
+    </div>
+    <div aria-live="polite" aria-atomic="true"><h1 id="prompt" tabindex="-1"></h1><p id="learned"></p></div>
+    <div class="bar"><h2 id="table-title">当前项目全貌</h2><span id="delta"></span></div>
+    <table aria-labelledby="table-title" aria-describedby="metric">
+      <thead><tr><th scope="col">阶段</th><th scope="col">材料</th><th scope="col">必要项</th><th scope="col">实际结果或状态</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="metric">必要项显示有依据的项数 / 当前适用项数。待判条件另列。资料齐全仍可能验收失败。</p>
+    <section id="directions" aria-labelledby="choice"><h2 id="choice">可选方向</h2>
+      <div id="actions"></div>
+    </section>
+    <details id="more"><summary>展开本轮原始报表与判断依据</summary><pre id="raw"></pre></details>
+  </article>
+</main>
+<footer><small>两条路线均使用虚构需求和合成输入。报表由 Skill 实际生成，证据归类预先指定。可自由跳读，本页不会修改项目。</small></footer>
+<script id="stories" type="application/json">__STORIES__</script>
+<script>
+'use strict';
+const cases=JSON.parse(document.getElementById('stories').textContent);
+const el=id=>document.getElementById(id);
+const node=(name,text)=>{const e=document.createElement(name);if(text!=null)e.textContent=text;return e};
+const num=n=>String(n).padStart(2,'0');
+let key='',step=1,rendered=null;
+const jump=(code,n)=>{location.hash=code+'/'+num(n);render()};
+function render() {
+  if(rendered===location.hash)return;
+  rendered=location.hash;
+  const match=/^#(cards|library)\/(\d{1,2})$/.exec(location.hash || '#cards/01');
+  const valid=match && Number(match[2])>=1 && Number(match[2])<=cases[match[1]].steps.length;
+  const code=valid?match[1]:'cards';
+  step=valid?Number(match[2]):1;
+  const data=cases[code],entry=data.steps[step-1],previous=data.steps[step-2];
+  const focus=document.activeElement;
+  el('warning').hidden=!!valid;
+  for(const id of Object.keys(cases))el(id).setAttribute('aria-pressed',String(id===code));
+  if(key!==code){
+    key=code;el('kind').textContent=key==='cards'?'A   /   从零开始':'B   /   中途接入';
+    el('label').textContent=data.name;el('goal').textContent=data.goal;
+    el('timeline').replaceChildren();el('select').replaceChildren();
+    data.steps.forEach((record,i)=>{
+      const option=node('option',num(i+1)+'  '+record.title);
+      option.value=String(i+1);el('select').append(option);
+      const button=node('button',record.title),li=node('li');
+      button.onclick=()=>jump(key,i+1);li.append(button);el('timeline').append(li);
+    });
+  }
+  el('select').value=String(step);
+  [...el('timeline').querySelectorAll('button')].forEach((b,i)=>{
+    if(i===step-1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  });
+  el('prev').disabled=step===1;
+  el('next').disabled=step===data.steps.length;
+  el('position').textContent='回放 '+num(step)+' / '+num(data.steps.length);
+  el('phase').textContent=entry.rows[Number(entry.phase)][0];
+  el('prompt').textContent=entry.prompt;el('learned').textContent=entry.learned;
+  document.title=data.name+' · '+entry.title+' | Vibe Navigator';
+  el('rows').replaceChildren();
+  const diff=[];
+  entry.rows.forEach((r,i)=>{
+    const tr=node('tr');
+    const changed=previous && previous.rows[i].some((x,n)=>r[n]!==x);
+    if(changed){diff.push(num(i));tr.classList.add('changed')}
+    if(/失败|未复现|待体验/.test(r[3]) || r[1]==='待复核')tr.classList.add('critical');
+    r.forEach((text,j)=>{const cell=node(j?'td':'th',text);if(!j)cell.scope='row';tr.append(cell)});
+    el('rows').append(tr);
+  });
+  el('delta').textContent=previous?(diff.length?'本轮变化 · '+diff.join('、'):'表格未变，见判断依据'):'首次记录';
+  el('actions').replaceChildren();
+  for(const a of entry.actions){
+    const d=node('div');d.append(node('b',a.do),node('p',a.why));el('actions').append(d);
+  }
+  el('more').open=false;
+  el('raw').textContent=entry.raw;
+  if(focus===el('reset')||focus.disabled)el('prompt').focus();
+}
+for(const code of Object.keys(cases))el(code).onclick=()=>jump(code,1);
+el('prev').onclick=()=>jump(key,step-1);
+el('next').onclick=()=>jump(key,step+1);
+el('select').onchange=()=>jump(key,Number(el('select').value));
+el('reset').onclick=()=>jump('cards',1);
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
